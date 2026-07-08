@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainBlast Ireland — Student-Led Online Tutoring</title>
+  <meta name="description" content="Peer-to-peer online tutoring for students aged 9-15 in Ireland. Maths, Science & Business Studies. Free 30-min trial, €15/hour.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2d5a87;
+      --accent: #e8b923;
+      --accent-hover: #d4a520;
+      --teal: #0d9488;
+      --light: #f8fafc;
+      --dark: #0f172a;
+      --text: #334155;
+      --text-light: #64748b;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --success: #10b981;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .nav-brand, .price-tag, .cta-btn, .submit-btn {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .top-bar {
+      background: var(--primary);
+      color: rgba(255,255,255,0.9);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .navbar {
+      background: var(--white);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      padding: 80px 40px 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      max-width: 520px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin: 0 0 16px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      margin-bottom: 28px;
+      font-weight: 400;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .hero .price-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--dark);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .hero-img {
+      width: 380px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .hero-img-badge {
+      position: absolute;
+      bottom: -16px;
+      left: -16px;
+      background: var(--white);
+      color: var(--primary);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    .section-label {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      color: var(--dark);
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+
+    .section-desc {
+      color: var(--text-light);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .subject-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid var(--border);
+    }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+
+    .subject-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .subject-card .card-body {
+      padding: 24px;
+    }
+
+    .subject-card h3 {
+      color: var(--dark);
+      font-size: 1.25rem;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    .subject-card p {
+      margin: 0;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .subject-meta {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .subject-meta span {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .features {
+      background: var(--white);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: 12px;
+      transition: background 0.3s;
+    }
+
+    .feature-item:hover {
+      background: var(--light);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(30, 58, 95, 0.08);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.5rem;
+    }
+
+    .feature-item h4 {
+      color: var(--dark);
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .feature-item p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .pricing-section {
+      background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%);
+    }
+
+    .pricing-wrap {
+      display: flex;
+      gap: 24px;
+      align-items: stretch;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 36px 28px;
+      width: 260px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--accent);
+      position: relative;
+      transform: scale(1.04);
+    }
+
+    .pricing-card.trial {
+      border: 2px solid var(--success);
+      position: relative;
+    }
+
+    .pricing-card .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--dark);
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .pricing-card .trial-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--success);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .pricing-card h3 {
+      color: var(--dark);
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .pricing-card .price {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 16px 0 4px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .pricing-card .price.free {
+      color: var(--success);
+    }
+
+    .pricing-card .price span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .pricing-card .period {
+      color: var(--text-light);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      text-align: left;
+      flex-grow: 1;
+    }
+
+    .pricing-card ul li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .pricing-card ul li::before {
+      content: '✓';
+      color: var(--teal);
+      font-weight: bold;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      width: 100%;
+    }
+
+    .cta-btn:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .cta-btn.accent {
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    .cta-btn.accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .cta-btn.success {
+      background: var(--success);
+      color: white;
+    }
+
+    .cta-btn.success:hover {
+      background: #059669;
+    }
+
+    .tutor-section {
+      background: var(--dark);
+      color: white;
+    }
+
+    .tutor-section .section-label {
+      color: var(--accent);
+    }
+
+    .tutor-section .section-title {
+      color: white;
+    }
+
+    .tutor-section .section-desc {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .tutor-wrap {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+    }
+
+    .tutor-info {
+      flex: 1;
+    }
+
+    .tutor-info h3 {
+      font-size: 1.3rem;
+      margin: 0 0 16px;
+      font-weight: 600;
+    }
+
+    .tutor-info p {
+      color: rgba(255,255,255,0.75);
+      margin: 0 0 24px;
+      line-height: 1.7;
+    }
+
+    .tutor-perks {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tutor-perks li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+    }
+
+    .tutor-perks li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .tutor-form {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 32px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .tutor-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .tutor-form input,
+    .tutor-form select,
+    .tutor-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.07);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .tutor-form input:focus,
+    .tutor-form select:focus,
+    .tutor-form textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .tutor-form input::placeholder,
+    .tutor-form textarea::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .tutor-form select option {
+      background: var(--dark);
+      color: white;
+    }
+
+    .tutor-form textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .tutor-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .tutor-form .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--dark);
+      padding: 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Poppins', sans-serif;
+      margin-top: 8px;
+    }
+
+    .tutor-form .submit-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .contact-section {
+      background: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .contact-item {
+      background: var(--light);
+      padding: 32px;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.2s;
+      border: 1px solid var(--border);
+    }
+
+    .contact-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-item .icon-wrap {
+      width: 52px;
+      height: 52px;
+      background: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.4rem;
+    }
+
+    .contact-item h4 {
+      margin: 0 0 6px;
+      color: var(--dark);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .contact-item p {
+      margin: 0;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 32px;
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; text-align: center; padding: 60px 20px; }
+      .hero-img { width: 100%; max-width: 400px; height: 240px; }
+      .hero-meta { justify-content: center; }
+      .subjects-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .tutor-wrap { flex-direction: column; }
+      .pricing-card.featured { transform: none; }
+      .pricing-card { width: 100%; max-width: 320px; }
+      .navbar { padding: 16px 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+<base target="_blank">
+</head>
+<body>
+
+<div class="top-bar">Ages 9–15 · Junior Cert & Below · Online Tutoring Across Ireland</div>
+
+<nav class="navbar">
+  <a href="#" class="nav-brand">BrainBlast</a>
+  <div class="nav-links">
+    <a href="#subjects">Subjects</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#tutor">Become a Tutor</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🎁 First Lesson Free · 30 Minutes</div>
+    <h1>Online Tutoring That Gets Results</h1>
+    <p class="subtitle">Peer-to-peer learning for students aged 9–15. Maths, Science & Business Studies — taught by students who recently aced the same exams.</p>
+    <div class="hero-meta">
+      <span>🇮🇪 Based in Ireland</span>
+      <span>💻 Fully Online</span>
+      <span>📚 Junior Cert & Below</span>
+    </div>
+    <div class="price-tag">€15 per hour · Try Free First</div>
+  </div>
+  <div class="hero-img-wrap">
+    <img class="hero-img" src="https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/316de4a04778227f0c997e3d5d3caa4938e5f6bc.jpg" alt="Student learning online">
+    <div class="hero-img-badge">🎓 Student-Led</div>
+  </div>
+</div>
+
+<div class="section features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Built for Students, by Students</h2>
+      <p class="section-desc">We understand the curriculum because we just sat the exams. No generic lessons — just targeted, relatable support.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🎓</div>
+        <h4>Student Tutors</h4>
+        <p>Tutors who recently completed their Junior Cert and understand exactly what you're going through.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💻</div>
+        <h4>100% Online</h4>
+        <p>Learn from anywhere in Ireland. All sessions via Zoom with screen sharing and digital whiteboards.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💶</div>
+        <h4>Affordable Rates</h4>
+        <p>€15 per hour — quality tutoring at a price that works for student budgets and families.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📅</div>
+        <h4>Flexible Scheduling</h4>
+        <p>Evening and weekend slots available. Book single sessions or set up a weekly plan.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="subjects">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Our Subjects</div>
+      <h2 class="section-title">Focused on What Matters</h2>
+      <p class="section-desc">We specialise in the core subjects for ages 9–15, with tutors who excelled in each area.</p>
+    </div>
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <img src="https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/81b602845e0d7636177ba4c69987a1bae58e2bfd.jpg" alt="Mathematics tutoring">
+        <div class="card-body">
+          <h3>Mathematics</h3>
+          <p>From primary school arithmetic to Junior Cert algebra, geometry, and statistics. Broken down step-by-step by tutors who understand the struggle.</p>
+          <div class="subject-meta">
+            <span>📐 Algebra & Geometry</span>
+            <span>📊 Statistics</span>
+          </div>
+        </div>
+      </div>
+      <div class="subject-card">
+        <img src="https://kimi-web-img.moonshot.cn/img/www.imthecheftoo.com/ed835c9fa0f48bcbb1f1a5f6f7b7be69ee45099a.webp" alt="Science tutoring">
+        <div class="card-body">
+          <h3>Science</h3>
+          <p>Biology, Chemistry, and Physics made accessible. Exam-focused explanations with diagrams, experiments, and past paper walkthroughs.</p>
+          <div class="subject-meta">
+            <span>🔬 Biology & Chemistry</span>
+            <span>⚡ Physics</span>
+          </div>
+        </div>
+      </div>
+      <div class="subject-card">
+        <img src="https://kimi-web-img.moonshot.cn/img/i0.wp.com/3427acca59c5af814ee47668140c8cf4ae229096.jpg" alt="Business Studies tutoring">
+        <div class="card-body">
+          <h3>Business Studies</h3>
+          <p>Junior Cert Business simplified. Real-world examples, accounting basics, and economics concepts explained in plain English.</p>
+          <div class="subject-meta">
+            <span>💼 Business & Economics</span>
+            <span>📈 Accounting Basics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Simple, Transparent Costs</h2>
+      <p class="section-desc">Start with a free trial. No hidden fees, no long-term contracts — just straightforward tutoring that works.</p>
+    </div>
+    <div class="pricing-wrap">
+      <div class="pricing-card trial">
+        <div class="trial-badge">FREE TRIAL</div>
+        <h3>First Lesson</h3>
+        <div class="price free">FREE<span>/30 min</span></div>
+        <p class="period">No commitment required</p>
+        <ul>
+          <li>30-minute introductory session</li>
+          <li>Meet your tutor</li>
+          <li>Assess your needs</li>
+          <li>Try before you buy</li>
+        </ul>
+        <button class="cta-btn success" onclick="alert('Booking form coming soon! Email brainblastireland@gmail.com to book your free trial.')">Claim Free Trial</button>
+      </div>
+      <div class="pricing-card">
+        <h3>Single Session</h3>
+        <div class="price">€15<span>/hour</span></div>
+        <p class="period">Pay as you go</p>
+        <ul>
+          <li>60-minute live video session</li>
+          <li>Digital whiteboard & screen share</li>
+          <li>Session notes provided after class</li>
+          <li>Flexible booking</li>
+        </ul>
+        <button class="cta-btn" onclick="alert('Booking form coming soon! Email brainblastireland@gmail.com to book.')">Book a Session</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="popular-badge">RECOMMENDED</div>
+        <h3>Weekly Plan</h3>
+        <div class="price">€55<span>/month</span></div>
+        <p class="period">4 sessions per month</p>
+        <ul>
+          <li>Everything in Single Session</li>
+          <li>Personalised study plan</li>
+          <li>Progress tracking & reports</li>
+          <li>Priority scheduling</li>
+          <li>WhatsApp support between sessions</li>
+        </ul>
+        <button class="cta-btn accent" onclick="alert('Booking form coming soon! Email brainblastireland@gmail.com to book.')">Start Weekly Plan</button>
+      </div>
+      <div class="pricing-card">
+        <h3>Group Session</h3>
+        <div class="price">€10<span>/hour</span></div>
+        <p class="period">2–4 students per group</p>
+        <ul>
+          <li>60-minute group video session</li>
+          <li>Collaborative problem solving</li>
+          <li>Shared digital whiteboard</li>
+          <li>Great for study buddies</li>
+        </ul>
+        <button class="cta-btn" onclick="alert('Booking form coming soon! Email brainblastireland@gmail.com to book.')">Join a Group</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section tutor-section" id="tutor">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Join the Team</div>
+      <h2 class="section-title">Become a Tutor</h2>
+      <p class="section-desc">Excelled in your Junior Cert? Passionate about helping others? Join our team of student tutors and earn €15/hour.</p>
+    </div>
+    <div class="tutor-wrap">
+      <div class="tutor-info">
+        <h3>Why Tutor With Us?</h3>
+        <p>We're building Ireland's best student-led tutoring platform. As a tutor, you'll gain valuable teaching experience, strengthen your own knowledge, and earn competitive pay — all while helping younger students succeed.</p>
+        <ul class="tutor-perks">
+          <li>Earn €15 per hour from home</li>
+          <li>Build your CV with real teaching experience</li>
+          <li>Flexible hours that fit around school</li>
+          <li>Full training and resources provided</li>
+          <li>Join a community of motivated students</li>
+        </ul>
+      </div>
+      https://docs.google.com/forms/d/e/1FAIpQLScmHbrSFDjZwGK3PAu-tDYm85GpBkPbndIuiTfhTMZjUZiY9g/viewform?usp=publish-editor
+        <div class="form-row">
+          <div>
+            <label for="tutor-age">Age</label>
+            <input type="number" id="tutor-age" placeholder="16" min="15" max="22">
+          </div>
+          <div>
+            <label for="tutor-year">Junior Cert Year</label>
+            <input type="number" id="tutor-year" placeholder="2025" min="2020" max="2026">
+          </div>
+        </div>
+
+        <label for="tutor-school">School / College</label>
+        <input type="text" id="tutor-school" placeholder="e.g. St. Mary's Secondary School, Dublin">
+
+        <label for="tutor-subjects">Subjects You Can Teach</label>
+        <select id="tutor-subjects">
+          <option value="">Select a subject...</option>
+          <option value="maths">Mathematics</option>
+          <option value="science">Science</option>
+          <option value="business">Business Studies</option>
+          <option value="multiple">Multiple Subjects</option>
+        </select>
+
+        <label for="tutor-bio">Tell us about yourself</label>
+        <textarea id="tutor-bio" placeholder="Briefly describe your academic achievements, why you want to tutor, and any relevant experience."></textarea>
+
+        <button class="submit-btn" onclick="alert('Thank you for your application! We will review it and contact you within 48 hours.')">Submit Application</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section contact-section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-desc">Have questions or ready to book? Reach out — we typically respond within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="icon-wrap">📧</div>
+        <h4>Email</h4>
+        <p>brainblastireland@gmail.com</p>
+      </div>
+      <div class="contact-item">
+        <div class="icon-wrap">📸</div>
+        <h4>Instagram</h4>
+        <p>@brainblast_ire</p>
+      </div>
+      <div class="contact-item">
+        <div class="icon-wrap">📍</div>
+        <h4>Location</h4>
+        <p>Ireland · Online Nationwide</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  © 2026 BrainBlast Ireland. Student-led tutoring for ages 9–15. All rights reserved.
+</div>
+
+</body>
+</html>
